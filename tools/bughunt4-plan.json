@@ -1,0 +1,60 @@
+{
+  "stages": [
+    {
+      "name": "prep-clear-save",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 3000,
+      "pre": [
+        { "name": "clear-save", "expr": "localStorage.clear(); 'cleared'" }
+      ]
+    },
+    {
+      "name": "boot-fresh",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 7000,
+      "exprs": [
+        { "name": "reveal-open", "expr": "!!document.querySelector('.elma-reveal-card')" }
+      ]
+    },
+    {
+      "name": "confirm-enter",
+      "settleMs": 400,
+      "keys": ["Enter"],
+      "exprs": [
+        { "name": "settle-4s", "expr": "new Promise(r => setTimeout(() => r('ok'), 4000))" },
+        { "name": "cast", "expr": "window.__ELMA_DEBUG__.cast" }
+      ]
+    },
+    {
+      "name": "open-photo-mode",
+      "settleMs": 400,
+      "keys": ["KeyP"],
+      "exprs": [
+        { "name": "viewfinder-open", "expr": "!!document.querySelector('.photo-ui.is-shooting')" }
+      ],
+      "shot": ".art-shots/fixround/f4-01-viewfinder.png"
+    },
+    {
+      "name": "shutter-and-check-immediate-persist",
+      "settleMs": 300,
+      "keys": ["Space"],
+      "exprs": [
+        { "name": "settle-1.5s", "expr": "new Promise(r => setTimeout(() => r('ok'), 1500))" },
+        { "name": "photoCount-in-session", "expr": "window.__ELMA_DEBUG__.photoCount" },
+        { "name": "blob-photoThumbs", "expr": "(() => { const raw = localStorage.getItem('letters-to-elma/save/v2'); if (!raw) return 'EMPTY'; const o = JSON.parse(raw); return JSON.stringify({ thumbs: (o.photoThumbs || []).length, capturedTargets: (o.capturedTargets || []).length }); })()" }
+      ],
+      "shot": ".art-shots/fixround/f4-02-after-shutter.png"
+    },
+    {
+      "name": "reload-resume-with-photo",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 7000,
+      "exprs": [
+        { "name": "resume-cast", "expr": "window.__ELMA_DEBUG__.cast" },
+        { "name": "resume-photoCount", "expr": "window.__ELMA_DEBUG__.photoCount" },
+        { "name": "reveal-shown-instead?", "expr": "!!document.querySelector('.elma-reveal-card')" }
+      ],
+      "shot": ".art-shots/fixround/f4-03-reload.png"
+    }
+  ]
+}

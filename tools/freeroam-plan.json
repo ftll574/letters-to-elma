@@ -1,0 +1,29 @@
+{
+  "stages": [
+    { "name": "s1-boot", "navigate": "http://localhost:4174/?p=fr1", "settleMs": 1600, "shot": ".art-shots/freeroam/01-boot.png" },
+    { "name": "s2-confirm-reveal", "keys": ["Enter"], "settleMs": 2600 },
+    { "name": "s3-dismiss-onboard", "keys": ["Enter"], "settleMs": 900 },
+    {
+      "name": "s4-probe-start",
+      "exprs": [
+        { "name": "start", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;return JSON.stringify({cast:c.cast,cursor:c.cursor,x:+p.x.toFixed(2),z:+p.z.toFixed(2),autoWalk:c.walk?c.walk.autoWalk:'n/a'})})()" }
+      ]
+    },
+    { "name": "s5-hold-w-3s", "keys": ["KeyW+3000"], "settleMs": 500,
+      "exprs": [
+        { "name": "afterW", "expr": "(()=>{const p=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" }
+      ]
+    },
+    { "name": "s6-strafe-d-800ms", "keys": ["KeyD+800"], "settleMs": 400,
+      "exprs": [
+        { "name": "afterD", "expr": "(()=>{const p=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" }
+      ]
+    },
+    { "name": "s7-walk-to-exit", "keys": ["KeyW+14000"], "settleMs": 600,
+      "exprs": [
+        { "name": "exitCheck", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;return JSON.stringify({cursor:c.cursor,x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" }
+      ]
+    },
+    { "name": "s8-shot-meadow", "settleMs": 900, "shot": ".art-shots/freeroam/02-after-exit.png" }
+  ]
+}

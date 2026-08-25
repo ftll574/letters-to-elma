@@ -1,0 +1,61 @@
+{
+  "stages": [
+    {
+      "name": "prep-clear-save",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 3000,
+      "pre": [
+        { "name": "clear-save", "expr": "localStorage.clear(); 'cleared'" }
+      ]
+    },
+    {
+      "name": "boot-fresh",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 7000,
+      "exprs": [
+        { "name": "reveal-open", "expr": "!!document.querySelector('.elma-reveal-card')" }
+      ]
+    },
+    {
+      "name": "confirm-enter",
+      "settleMs": 400,
+      "keys": ["Enter"],
+      "exprs": [
+        { "name": "settle-3s", "expr": "new Promise(r => setTimeout(() => r('ok'), 3000))" },
+        { "name": "CAST", "expr": "window.__ELMA_DEBUG__.cast" },
+        { "name": "cursor", "expr": "window.__ELMA_DEBUG__.cursor" },
+        { "name": "triangles", "expr": "(() => { const a = window.__ELMA_DEBUG__.art; const s = typeof a.snapshot === 'function' ? a.snapshot() : a.snapshot; return s.triangles; })()" }
+      ],
+      "shot": ".art-shots/fixround/f5-00-cast.png"
+    },
+    {
+      "name": "walk-leg-1",
+      "settleMs": 12000,
+      "exprs": [
+        { "name": "cursor", "expr": "window.__ELMA_DEBUG__.cursor" },
+        { "name": "triangles", "expr": "(() => { const a = window.__ELMA_DEBUG__.art; const s = typeof a.snapshot === 'function' ? a.snapshot() : a.snapshot; return s.triangles; })()" },
+        { "name": "cam-y", "expr": "+(window.__ELMA_DEBUG__.camera.position.y.toFixed(2))" }
+      ],
+      "shot": ".art-shots/fixround/f5-01.png"
+    },
+    {
+      "name": "walk-leg-2",
+      "settleMs": 12000,
+      "exprs": [
+        { "name": "cursor", "expr": "window.__ELMA_DEBUG__.cursor" },
+        { "name": "triangles", "expr": "(() => { const a = window.__ELMA_DEBUG__.art; const s = typeof a.snapshot === 'function' ? a.snapshot() : a.snapshot; return s.triangles; })()" },
+        { "name": "prompt", "expr": "[...document.querySelectorAll('[class*=prompt]')].filter(e => e.className.includes('is-visible')).map(e => e.textContent).join('|') || 'none'" }
+      ],
+      "shot": ".art-shots/fixround/f5-02.png"
+    },
+    {
+      "name": "walk-leg-3",
+      "settleMs": 12000,
+      "exprs": [
+        { "name": "cursor", "expr": "window.__ELMA_DEBUG__.cursor" },
+        { "name": "triangles", "expr": "(() => { const a = window.__ELMA_DEBUG__.art; const s = typeof a.snapshot === 'function' ? a.snapshot() : a.snapshot; return s.triangles; })()" }
+      ],
+      "shot": ".art-shots/fixround/f5-03.png"
+    }
+  ]
+}

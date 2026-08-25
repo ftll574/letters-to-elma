@@ -1,0 +1,120 @@
+{
+  "stages": [
+    {
+      "name": "prep-clear-save",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 3000,
+      "pre": [
+        { "name": "clear-save", "expr": "localStorage.clear(); 'cleared'" }
+      ]
+    },
+    {
+      "name": "boot-fresh",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 7000,
+      "exprs": [
+        { "name": "debug-flat", "expr": "(() => { const d = window.__ELMA_DEBUG__; return d ? { cast: d.cast, cursor: d.cursor, qualityTier: d.qualityTier, shardCollected: d.shardCollected } : 'NO DEBUG HOOK'; })()" },
+        { "name": "reveal-card-open", "expr": "!!document.querySelector('.elma-reveal-card')" },
+        { "name": "reveal-text", "expr": "(document.querySelector('.elma-select-title')||{}).textContent + ' | confirm=' + ((document.querySelector('.elma-reveal-confirm')||{}).textContent||'') + ' | buttons=' + document.querySelectorAll('button').length" },
+        { "name": "all-button-labels", "expr": "[...document.querySelectorAll('button')].map(b => b.textContent.trim()).join(' // ')" }
+      ],
+      "shot": ".art-shots/bughunt/01-boot.png"
+    },
+    {
+      "name": "confirm-via-enter",
+      "settleMs": 400,
+      "keys": ["Enter"],
+      "exprs": [
+        { "name": "settle-3.5s", "expr": "new Promise(r => setTimeout(() => r('settled'), 3500))" },
+        { "name": "cast-after-confirm", "expr": "window.__ELMA_DEBUG__ && window.__ELMA_DEBUG__.cast" },
+        { "name": "cursor", "expr": "window.__ELMA_DEBUG__ && window.__ELMA_DEBUG__.cursor" },
+        { "name": "reveal-closed", "expr": "!document.querySelector('.elma-select-panel')" },
+        { "name": "intro-or-overlay-text", "expr": "(document.querySelector('[class*=intro]')||{}).textContent || 'none'" }
+      ],
+      "shot": ".art-shots/bughunt/02-chapter0.png"
+    },
+    {
+      "name": "idle-3s-no-input",
+      "settleMs": 3000,
+      "exprs": [
+        { "name": "note", "expr": "'pair shots 02 vs 03: any drift means unwanted auto-motion'" }
+      ],
+      "shot": ".art-shots/bughunt/03-idle3s.png"
+    },
+    {
+      "name": "hold-w-6s",
+      "settleMs": 300,
+      "keys": ["KeyW+6000"],
+      "exprs": [
+        { "name": "settle-0.5s", "expr": "new Promise(r => setTimeout(() => r('ok'), 500))" },
+        { "name": "prompt-scan", "expr": "(() => { const els = [...document.querySelectorAll('*')].filter(e => e.className && typeof e.className === 'string' && e.className.includes('prompt')); return els.map(e => ({ cls: e.className, vis: e.className.includes('is-visible'), text: e.textContent })); })()" },
+        { "name": "cursor-still-0?", "expr": "window.__ELMA_DEBUG__.cursor" }
+      ],
+      "shot": ".art-shots/bughunt/04-after-w6s.png"
+    },
+    {
+      "name": "hold-w-more-8s",
+      "settleMs": 300,
+      "keys": ["KeyW+8000"],
+      "exprs": [
+        { "name": "settle-0.6s", "expr": "new Promise(r => setTimeout(() => r('ok'), 600))" },
+        { "name": "prompt-scan-2", "expr": "(() => { const els = [...document.querySelectorAll('*')].filter(e => e.className && typeof e.className === 'string' && e.className.includes('prompt')); return els.map(e => ({ vis: e.className.includes('is-visible'), text: e.textContent })); })()" }
+      ],
+      "shot": ".art-shots/bughunt/05-after-w14s.png"
+    },
+    {
+      "name": "try-enter-near-point",
+      "settleMs": 200,
+      "keys": ["KeyW+1500", "Enter"],
+      "exprs": [
+        { "name": "settle-1.2s", "expr": "new Promise(r => setTimeout(() => r('ok'), 1200))" },
+        { "name": "letter-open?", "expr": "(() => { const bd = document.querySelector('[class*=backdrop]'); return { backdropCls: bd ? bd.className : null, h2: (document.querySelector('h2')||{}).textContent || null }; })()" },
+        { "name": "shards", "expr": "window.__ELMA_DEBUG__.shardCollected + '/' + window.__ELMA_DEBUG__.shardTotal" }
+      ],
+      "shot": ".art-shots/bughunt/06-letter-or-not.png"
+    },
+    {
+      "name": "photo-mode-toggle",
+      "settleMs": 400,
+      "keys": ["Escape", "KeyP"],
+      "exprs": [
+        { "name": "settle-0.8s", "expr": "new Promise(r => setTimeout(() => r('ok'), 800))" },
+        { "name": "viewfinder-open", "expr": "!!document.querySelector('.photo-ui.is-shooting')" }
+      ],
+      "shot": ".art-shots/bughunt/07-viewfinder.png"
+    },
+    {
+      "name": "shutter-space",
+      "settleMs": 300,
+      "keys": ["Space"],
+      "exprs": [
+        { "name": "settle-1.2s", "expr": "new Promise(r => setTimeout(() => r('ok'), 1200))" },
+        { "name": "badge-count", "expr": "(document.querySelector('[class*=badge]')||{}).textContent" },
+        { "name": "debug-photoThumbs", "expr": "window.__ELMA_DEBUG__.photoThumbs" }
+      ],
+      "shot": ".art-shots/bughunt/08-after-shutter.png"
+    },
+    {
+      "name": "exit-photo-fps",
+      "settleMs": 300,
+      "keys": ["KeyP"],
+      "exprs": [
+        { "name": "settle-0.5s", "expr": "new Promise(r => setTimeout(() => r('ok'), 500))" },
+        { "name": "fps-sample-3s", "expr": "new Promise(res => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else res(Math.round(n / ((performance.now() - t0) / 1000)) + ' fps'); }; requestAnimationFrame(f); })" }
+      ]
+    },
+    {
+      "name": "reload-resume",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 7000,
+      "exprs": [
+        { "name": "resume-cast", "expr": "window.__ELMA_DEBUG__.cast" },
+        { "name": "resume-cursor", "expr": "window.__ELMA_DEBUG__.cursor" },
+        { "name": "resume-photoThumbs", "expr": "window.__ELMA_DEBUG__.photoThumbs" },
+        { "name": "reveal-shown-instead?", "expr": "!!document.querySelector('.elma-reveal-card')" },
+        { "name": "save-blob", "expr": "(localStorage.getItem('letters-to-elma/save/v2')||'EMPTY').slice(0, 400)" }
+      ],
+      "shot": ".art-shots/bughunt/09-after-reload.png"
+    }
+  ]
+}

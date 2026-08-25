@@ -1,0 +1,96 @@
+{
+  "stages": [
+    { "name": "01-boot", "navigate": "http://localhost:4174/", "settleMs": 6500 },
+    { "name": "02-click-reveal",
+      "pre": [
+        { "name": "click-xinzhan", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'clicked:[—— 展信 ——]'})()" }
+      ],
+      "settleMs": 2600,
+      "exprs": [
+        { "name": "post-confirm-state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma',cursor:d.cursor,chapters:d.CHAPTERS&&d.CHAPTERS.length,order:d.order.join('>'),shardCollected:d.shardCollected,shardTotal:d.shardTotal,qualityTier:d.qualityTier})})()" }
+      ],
+      "shot": ".art-shots/cp-lane/p2-03-postconfirm.png" },
+    { "name": "04-walk-hold",
+      "pre": [
+        { "name": "keydown-W", "expr": "(()=>{const o={key:'w',code:'KeyW',keyCode:87,bubbles:true};window.dispatchEvent(new KeyboardEvent('keydown',o));document.dispatchEvent(new KeyboardEvent('keydown',o));return 'W-down'})()" }
+      ],
+      "settleMs": 4500,
+      "exprs": [
+        { "name": "cursor-during-walk", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cursor:d.cursor,shardCollected:d.shardCollected})})()" }
+      ] },
+    { "name": "05-photo-open",
+      "pre": [
+        { "name": "keyup-W", "expr": "(()=>{const o={key:'w',code:'KeyW',keyCode:87,bubbles:true};window.dispatchEvent(new KeyboardEvent('keyup',o));document.dispatchEvent(new KeyboardEvent('keyup',o));return 'W-up'})()" },
+        { "name": "tap-P", "expr": "(()=>{const o={key:'p',code:'KeyP',keyCode:80,bubbles:true};window.dispatchEvent(new KeyboardEvent('keydown',o));setTimeout(()=>{const u={key:'p',code:'KeyP',keyCode:80,bubbles:true};window.dispatchEvent(new KeyboardEvent('keyup',u));document.dispatchEvent(new KeyboardEvent('keyup',u))},110);return 'P-tap'})()" }
+      ],
+      "settleMs": 1400,
+      "exprs": [
+        { "name": "viewfinder-in-game", "expr": "(()=>{return JSON.stringify({markers:document.querySelectorAll('.photo-marker').length,hint:(document.querySelector('.photo-hint,[data-elma-ui*=photo],.viewfinder')?.textContent||'').trim().slice(0,60)})})()" }
+      ],
+      "shot": ".art-shots/cp-lane/p2-05-viewfinder.png" },
+    { "name": "06-shutter-space",
+      "pre": [
+        { "name": "tap-Space", "expr": "(()=>{const o={key:' ',code:'Space',keyCode:32,bubbles:true};window.dispatchEvent(new KeyboardEvent('keydown',o));setTimeout(()=>{const u={key:' ',code:'Space',keyCode:32,bubbles:true};window.dispatchEvent(new KeyboardEvent('keyup',u));document.dispatchEvent(new KeyboardEvent('keyup',u))},90);return 'Space-tap'})()" }
+      ],
+      "settleMs": 1600,
+      "exprs": [
+        { "name": "CP-6-photo-pipeline", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({thumbs:d.photoThumbs,targets:d.capturedTargets,dupes:d.capturedTargets.length!==new Set(d.capturedTargets).size})})()" }
+      ] },
+    { "name": "07-photo-close",
+      "pre": [
+        { "name": "tap-P-close", "expr": "(()=>{const o={key:'p',code:'KeyP',keyCode:80,bubbles:true};window.dispatchEvent(new KeyboardEvent('keydown',o));setTimeout(()=>{const u={key:'p',code:'KeyP',keyCode:80,bubbles:true};window.dispatchEvent(new KeyboardEvent('keyup',u));document.dispatchEvent(new KeyboardEvent('keyup',u))},110);return 'P-tap'})()" }
+      ],
+      "settleMs": 900,
+      "exprs": [
+        { "name": "sanity-after-close", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({qualityTier:d.qualityTier,canvas:!!document.querySelector('canvas')})})()" } ] },
+    { "name": "08-S16-medium-deferred",
+      "exprs": [
+        { "name": "setQuality-medium-rAF-read", "expr": "(async()=>{const d=window.__ELMA_DEBUG__;d.art.setQuality('medium');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const s=d.art.snapshot;return JSON.stringify({flat:d.qualityTier,label:d.art.tierLabel(),snap:{tier:s.tier,calls:s.calls,triangles:s.triangles}})})()" }
+      ] },
+    { "name": "09-S16-low-deferred",
+      "exprs": [
+        { "name": "setQuality-low-rAF-read", "expr": "(async()=>{const d=window.__ELMA_DEBUG__;d.art.setQuality('low');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const s=d.art.snapshot;return JSON.stringify({flat:d.qualityTier,label:d.art.tierLabel(),snap:{tier:s.tier,calls:s.calls,triangles:s.triangles}})})()" }
+      ] },
+    { "name": "10-S16-high-restore",
+      "exprs": [
+        { "name": "setQuality-high-rAF-read", "expr": "(async()=>{const d=window.__ELMA_DEBUG__;d.art.setQuality('high');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const s=d.art.snapshot;return JSON.stringify({flat:d.qualityTier,label:d.art.tierLabel(),snap:{tier:s.tier,calls:s.calls,triangles:s.triangles}})})()" }
+      ],
+      "shot": ".art-shots/cp-lane/p2-10-quality-high.png" },
+
+    { "name": "d1", "navigate": "http://localhost:4174/", "settleMs": 3200,
+      "pre": [{ "name": "click", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'ok'})()" }],
+      "exprs": [{ "name": "cast", "expr": "(async()=>{await new Promise(r=>setTimeout(r,2100));const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "d2", "navigate": "http://localhost:4174/", "settleMs": 3200,
+      "pre": [{ "name": "click", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'ok'})()" }],
+      "exprs": [{ "name": "cast", "expr": "(async()=>{await new Promise(r=>setTimeout(r,2100));const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "d3", "navigate": "http://localhost:4174/", "settleMs": 3200,
+      "pre": [{ "name": "click", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'ok'})()" }],
+      "exprs": [{ "name": "cast", "expr": "(async()=>{await new Promise(r=>setTimeout(r,2100));const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "d4", "navigate": "http://localhost:4174/", "settleMs": 3200,
+      "pre": [{ "name": "click", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'ok'})()" }],
+      "exprs": [{ "name": "cast", "expr": "(async()=>{await new Promise(r=>setTimeout(r,2100));const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "d5", "navigate": "http://localhost:4174/", "settleMs": 3200,
+      "pre": [{ "name": "click", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'ok'})()" }],
+      "exprs": [{ "name": "cast", "expr": "(async()=>{await new Promise(r=>setTimeout(r,2100));const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "d6", "navigate": "http://localhost:4174/", "settleMs": 3200,
+      "pre": [{ "name": "click", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'ok'})()" }],
+      "exprs": [{ "name": "cast", "expr": "(async()=>{await new Promise(r=>setTimeout(r,2100));const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "d7", "navigate": "http://localhost:4174/", "settleMs": 3200,
+      "pre": [{ "name": "click", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'ok'})()" }],
+      "exprs": [{ "name": "cast", "expr": "(async()=>{await new Promise(r=>setTimeout(r,2100));const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "d8", "navigate": "http://localhost:4174/", "settleMs": 3200,
+      "pre": [{ "name": "click", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'ok'})()" }],
+      "exprs": [{ "name": "cast", "expr": "(async()=>{await new Promise(r=>setTimeout(r,2100));const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "d9", "navigate": "http://localhost:4174/", "settleMs": 3200,
+      "pre": [{ "name": "click", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'ok'})()" }],
+      "exprs": [{ "name": "cast", "expr": "(async()=>{await new Promise(r=>setTimeout(r,2100));const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "d10", "navigate": "http://localhost:4174/", "settleMs": 3200,
+      "pre": [{ "name": "click", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('展信'));if(!b)return 'NO-BUTTON';b.click();return 'ok'})()" }],
+      "exprs": [{ "name": "cast", "expr": "(async()=>{await new Promise(r=>setTimeout(r,2100));const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+
+    { "name": "z-cleanup",
+      "exprs": [
+        { "name": "final-census", "expr": "(()=>{localStorage.removeItem('letters-to-elma/save/v2');return JSON.stringify({remaining:Object.keys(localStorage).filter(k=>k.includes('letters-to-elma'))})})()" }
+      ] }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "status": "KEYPROBE-3 t5 (gatekeeper qa lane) — F4 ENTRY-gate capture",
+    "purpose": "Deterministic capture of the F4 cell: open a letter via edge-catch Enter, then press KeyP while the letter is OPEN. Expected per t4 ruling: viewfinder must NOT open (canToggle OFF->ON gated), letter stays open. Then Escape closes, KeyP positive control.",
+    "runner": "node tools/cdp-run.mjs 9810 tools/regress-plan-kp3.json > .art-shots/fixround/raw-kp3.json",
+    "adjudication": "PASS iff post-enter backdropOpen true AND gate stage shows backdropOpen true + shooting false AND escape closes."
+  },
+  "stages": [
+    { "name": "kp3-setup", "navigate": "http://localhost:4174/", "settleMs": 2500,
+      "pre": [
+        { "name": "clear-save", "expr": "localStorage.clear(); 'cleared'" },
+        { "name": "inject-amy-play", "expr": "localStorage.setItem('letters-to-elma/save/v2', JSON.stringify({v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:0,shards:[],photoThumbs:[],muted:false,seenCasts:['amy'],capturedTargets:[],onboarded:true})); 'injected'" }
+      ] },
+    { "name": "kp3-boot", "navigate": "http://localhost:4174/", "settleMs": 7000,
+      "exprs": [
+        { "name": "play-direct-verify", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d&&d.cast,cursor:d&&d.cursor});})()" }
+      ] },
+    { "name": "kp3-wait", "settleMs": 200,
+      "exprs": [
+        { "name": "await-pv", "expr": "(async()=>{for(let i=0;i<200;i++){const p=document.querySelector('.elma-prompt');if(p){const c=getComputedStyle(p);const ok=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';if(ok)return JSON.stringify({label:(p.textContent||'').replace(/\\s+/g,' ').slice(0,24)});}await new Promise(r=>setTimeout(r,150));}return JSON.stringify({timeout:true});})()" }
+      ] },
+    { "name": "kp3-open", "keys": ["Enter"], "settleMs": 1400,
+      "exprs": [
+        { "name": "post-open", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');const bdOpen=!!(bd&&bd.classList.contains('is-open'));const p=document.querySelector('.elma-prompt');let pv=false;if(p){const c=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';}return JSON.stringify({backdropOpen:bdOpen,promptVis:pv,label:p?(p.textContent||'').replace(/\\s+/g,' ').slice(0,24):null});})()" }
+      ] },
+    { "name": "kp3-f4-gate", "keys": ["KeyP"], "settleMs": 1200,
+      "exprs": [
+        { "name": "f4-cell", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');const bdOpen=!!(bd&&bd.classList.contains('is-open'));const e=document.querySelector('[class*=photo-ui]');const shooting=!!(e&&/\\bis-shooting\\b/.test(typeof e.className==='string'?e.className:''));return JSON.stringify({backdropOpen:bdOpen,shooting,f4Blocked:bdOpen&&!shooting});})()" }
+      ],
+      "shot": ".art-shots/fixround/kp3-f4.png" },
+    { "name": "kp3-esc", "keys": ["Escape"], "settleMs": 1000,
+      "exprs": [
+        { "name": "closed-check", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');return JSON.stringify({backdropOpen:!!(bd&&bd.classList.contains('is-open'))});})()" }
+      ] },
+    { "name": "kp3-p-positive", "keys": ["KeyP"], "settleMs": 1100,
+      "exprs": [
+        { "name": "p-positive", "expr": "(()=>{const e=document.querySelector('[class*=photo-ui]');const shooting=!!(e&&/\\bis-shooting\\b/.test(typeof e.className==='string'?e.className:''));return JSON.stringify({found:!!e,shooting});})()" }
+      ],
+      "shot": ".art-shots/fixround/kp3-positive.png" }
+  ]
+}

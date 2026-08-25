@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "status": "SUPPLEMENTAL-FIXROUND t5 (gatekeeper qa lane)",
+    "purpose": "Retest cells voided by pack-run preconditions: F4 ENTRY-blocked-during-letter (letter never opened in pack run) + clean S18 photo round-trip (pack run had photo-mode state carryover; KeyP likely EXITED leftover mode).",
+    "runner": "node tools/cdp-run.mjs 9810 tools/regress-plan-supp.json > .art-shots/fixround/raw-supp.json",
+    "served": "index-CD290gnf.js @ localhost:4174",
+    "adjudication": "f4-gate valid ONLY if some g-stage reached openCount>=1; r-shutter fallback uses real .photo-btn-camera DOM click per ruling C retry allowance."
+  },
+  "stages": [
+    { "name": "x-clear", "navigate": "http://localhost:4174/", "settleMs": 2500,
+      "pre": [ { "name": "clear-save", "expr": "localStorage.clear(); 'cleared'" } ] },
+    { "name": "x-boot", "navigate": "http://localhost:4174/", "settleMs": 7000,
+      "exprs": [ { "name": "preconfirm-window", "expr": "(() => { const d = window.__ELMA_DEBUG__; return JSON.stringify({cast:(d&&d.cast)||null, chapters:(d&&d.CHAPTERS&&d.CHAPTERS.length)||0}); })()" } ] },
+    { "name": "x-confirm", "keys": ["Enter"], "settleMs": 1500,
+      "exprs": [ { "name": "postconfirm-flat", "expr": "(() => { const d = window.__ELMA_DEBUG__; return JSON.stringify({cast:d&&d.cast, cursor:d&&d.cursor}); })()" } ] },
+
+    { "name": "g1-walk-enter", "keys": ["KeyW+2800", "Enter"], "settleMs": 1400,
+      "exprs": [
+        { "name": "prompt-and-open", "expr": "(()=>{const p=document.querySelector('.elma-prompt');let pv=false;if(p){const c=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';}const vis=e=>{const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';};const L=[...document.querySelectorAll('[class*=letter],[class*=card]')].filter(vis);const d=window.__ELMA_DEBUG__;return JSON.stringify({promptVis:pv,label:p?(p.textContent||'').replace(/\\s+/g,' ').slice(0,30):null,openCount:L.length,cast:d&&d.cast,cursor:d&&d.cursor});})()" }
+      ] },
+    { "name": "g2-walk-enter", "keys": ["KeyW+1700", "Enter"], "settleMs": 1400,
+      "exprs": [
+        { "name": "prompt-and-open", "expr": "(()=>{const p=document.querySelector('.elma-prompt');let pv=false;if(p){const c=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';}const vis=e=>{const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';};const L=[...document.querySelectorAll('[class*=letter],[class*=card]')].filter(vis);return JSON.stringify({promptVis:pv,label:p?(p.textContent||'').replace(/\\s+/g,' ').slice(0,30):null,openCount:L.length});})()" }
+      ] },
+    { "name": "g3-backtrack-enter", "keys": ["KeyS+1400", "Enter"], "settleMs": 1400,
+      "exprs": [
+        { "name": "prompt-and-open", "expr": "(()=>{const p=document.querySelector('.elma-prompt');let pv=false;if(p){const c=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';}const vis=e=>{const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';};const L=[...document.querySelectorAll('[class*=letter],[class*=card]')].filter(vis);return JSON.stringify({promptVis:pv,label:p?(p.textContent||'').replace(/\\s+/g,' ').slice(0,30):null,openCount:L.length});})()" }
+      ] },
+    { "name": "g4-prompt-synth-click", "settleMs": 300,
+      "exprs": [
+        { "name": "synth-click-open", "expr": "(async()=>{const p=document.querySelector('.elma-prompt.is-visible');let clicked=false;if(p){p.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));clicked=true;}await new Promise(r=>setTimeout(r,1300));const vis=e=>{const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';};const L=[...document.querySelectorAll('[class*=letter],[class*=card]')].filter(vis);return JSON.stringify({clicked,openCount:L.length});})()" }
+      ] },
+
+    { "name": "f4-gate", "keys": ["KeyP"], "settleMs": 1100,
+      "exprs": [
+        { "name": "viewfinder-shooting-check", "expr": "(()=>{const e=document.querySelector('[class*=photo-ui]');const c=e?getComputedStyle(e):null;const shooting=!!(e&&/\\bis-shooting\\b/.test(typeof e.className==='string'?e.className:''));const visible=!!(e&&c&&c.display!=='none'&&c.visibility!=='hidden');const vis=x=>{const s=getComputedStyle(x);return s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0';};const L=[...document.querySelectorAll('[class*=letter],[class*=card]')].filter(vis);return JSON.stringify({shooting,uiVisible:visible,openCount:L.length});})()" },
+        { "name": "hud-state", "expr": "(()=>{const b=document.body;const h=sel=>{const e=document.querySelector(sel);return e?getComputedStyle(e).display:null;};return JSON.stringify({bodyIsNarrative:b.classList.contains('is-narrative'),hud:h('.elma-hud'),controls:h('.elma-controls'),photoHud:h('.photo-hud')});})()" }
+      ],
+      "shot": ".art-shots/fixround/f4b-p-during-letter.png" },
+    { "name": "f4-close", "keys": ["Escape"], "settleMs": 900,
+      "exprs": [
+        { "name": "letter-closed-probe", "expr": "(()=>{const vis=e=>{const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';};const L=[...document.querySelectorAll('[class*=letter],[class*=card]')].filter(vis);return JSON.stringify({openCount:L.length});})()" }
+      ] },
+
+    { "name": "r-prep", "navigate": "http://localhost:4174/", "settleMs": 6500,
+      "exprs": [
+        { "name": "debug-restored-prep", "expr": "(() => { const d = window.__ELMA_DEBUG__; return JSON.stringify({cast:d&&d.cast,cursor:d&&d.cursor,photoThumbs:d&&d.photoThumbs,capturedTargets:d&&d.capturedTargets,qualityTier:d&&d.qualityTier}); })()" },
+        { "name": "reveal-card-absent", "expr": "(()=>{const e=document.querySelector('.elma-reveal-card');return JSON.stringify({cardOpen:!!e&&(e.offsetWidth>0||e.offsetHeight>0)});})()" },
+        { "name": "blob-census", "expr": "(()=>{const r=localStorage.getItem('letters-to-elma/save/v2');if(!r)return JSON.stringify({none:true});const o=JSON.parse(r);return JSON.stringify({v:o.v,cast:o.cast,cursor:o.cursor,thumbs:(o.photoThumbs||[]).length,onboarded:!!o.onboarded,keyCount:Object.keys(localStorage).filter(x=>x.indexOf('letters-to-elma')===0).length});})()" }
+      ] },
+    { "name": "r-open", "keys": ["KeyP"], "settleMs": 1300,
+      "exprs": [
+        { "name": "shooting-must-true", "expr": "(()=>{const e=document.querySelector('[class*=photo-ui]');const shooting=!!(e&&/\\bis-shooting\\b/.test(typeof e.className==='string'?e.className:''));return JSON.stringify({found:!!e,shooting});})()" }
+      ],
+      "shot": ".art-shots/fixround/s18b-viewfinder.png" },
+    { "name": "r-shutter", "keys": ["Space"], "settleMs": 2200,
+      "exprs": [
+        { "name": "photo-state", "expr": "(() => { const d = window.__ELMA_DEBUG__; return JSON.stringify({thumbs:d&&d.photoThumbs,targets:d&&d.capturedTargets,cast:d&&d.cast,cursor:d&&d.cursor}); })()" },
+        { "name": "blob-summary", "expr": "(()=>{const r=localStorage.getItem('letters-to-elma/save/v2');if(!r)return JSON.stringify({none:true});const o=JSON.parse(r);return JSON.stringify({v:o.v,cast:o.cast,cursor:o.cursor,thumbCount:(o.photoThumbs||[]).length,prefix:((o.photoThumbs||[])[0]||'').slice(0,30),capturedTargets:o.capturedTargets});})()" }
+      ],
+      "shot": ".art-shots/fixround/s18b-after-space.png" },
+    { "name": "r-fallback", "settleMs": 200,
+      "exprs": [
+        { "name": "fallback-click-if-zero", "expr": "(async()=>{const get=()=>window.__ELMA_DEBUG__&&window.__ELMA_DEBUG__.photoThumbs;let thumbs=get();let viaFallback=false;if(!thumbs){const btn=document.querySelector('.photo-btn-camera');if(btn){btn.click();viaFallback=true;}await new Promise(r=>setTimeout(r,1800));thumbs=get();}const d=window.__ELMA_DEBUG__;const r=localStorage.getItem('letters-to-elma/save/v2');let bt=null;if(r){try{bt=JSON.parse(r).photoThumbs.length}catch(e){}}return JSON.stringify({thumbs,viaFallback,blobThumbs:bt,targets:d&&d.capturedTargets});})()" }
+      ],
+      "shot": ".art-shots/fixround/s18b-after-fallback.png" },
+    { "name": "r-restore", "navigate": "http://localhost:4174/", "settleMs": 7000,
+      "exprs": [
+        { "name": "restored-flat", "expr": "(() => { const d = window.__ELMA_DEBUG__; return JSON.stringify({cast:d&&d.cast,cursor:d&&d.cursor,photoThumbs:d&&d.photoThumbs,capturedTargets:d&&d.capturedTargets}); })()" },
+        { "name": "reveal-card-absent", "expr": "(()=>{const e=document.querySelector('.elma-reveal-card');return JSON.stringify({cardOpen:!!e&&(e.offsetWidth>0||e.offsetHeight>0)});})()" },
+        { "name": "storage-census", "expr": "JSON.stringify(Object.keys(localStorage).filter(x=>x.indexOf('letters-to-elma')===0))" },
+        { "name": "blob-final", "expr": "(()=>{const r=localStorage.getItem('letters-to-elma/save/v2');if(!r)return JSON.stringify({none:true});const o=JSON.parse(r);return JSON.stringify({v:o.v,cast:o.cast,cursor:o.cursor,thumbCount:(o.photoThumbs||[]).length,onboarded:!!o.onboarded});})()" }
+      ],
+      "shot": ".art-shots/fixround/s18b-restored.png" }
+  ]
+}

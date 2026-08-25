@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "status": "DIAGNOSTIC",
+    "purpose": "Pin down CDP driver semantics: does pre[] execute on-page? does localStorage survive driver navigations? does programmatic location.reload() actually fire?",
+    "lane": "chrome :9801"
+  },
+  "stages": [
+    { "name": "D1-pre-exec", "navigate": "http://localhost:4174/?p=d1", "settleMs": 1500,
+      "pre": ["window.__T1__='SET_BY_PRE'; localStorage.setItem('__probe','alive'); 'pre-done'"],
+      "exprs": [
+        { "name": "t1-in-page", "expr": "window.__T1__ || 'MISSING'" },
+        { "name": "ls-now", "expr": "localStorage.getItem('__probe') || 'NULL'" }
+      ] },
+    { "name": "D2-cross-nav", "navigate": "http://localhost:4174/?p=d2", "settleMs": 1800,
+      "exprs": [
+        { "name": "ls-after-nav", "expr": "localStorage.getItem('__probe') || 'NULL'" },
+        { "name": "t1-leak", "expr": "window.__T1__ || 'GONE(fresh-load-ok)'" }
+      ] },
+    { "name": "D3-reload-fires", "navigate": "http://localhost:4174/?p=d3", "settleMs": 1200,
+      "pre": ["(()=>{const c=sessionStorage.getItem('__rc');sessionStorage.setItem('__rc',c?String(Number(c)+1):'1');setTimeout(()=>location.reload(),30);return 'scheduling';})()"],
+      "exprs": [
+        { "name": "rc", "expr": "sessionStorage.getItem('__rc') || 'NULL'" },
+        { "name": "nav-types", "expr": "performance.getEntriesByType('navigation').map(function(n){return n.type}).join(',')" }
+      ] }
+  ]
+}

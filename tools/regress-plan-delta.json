@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "status": "FINAL",
+    "purpose": "t5 post-round light delta-probe: captain landed QA-FR-01 (ui.ts:8 STR_PROMPT_HINT now '按 Enter 展信') + QA-FR-02 (debug.ts:81 snapshot typed). New artifact index-zUQ6zj7U.js (+4 B vs CD290gnf). Probe asserts zero console noise, favicon link present, boot-alive art/debug sanity on zUQ6zj7U. Static literal assertion done separately by tools/t5-delta-check.mjs.",
+    "artifact": "dist/assets/index-zUQ6zj7U.js",
+    "lane": "chrome :9810 headless=new profile %TEMP%\\elma-gk",
+    "provenance": ".art-shots/fixround/raw-delta.json"
+  },
+  "stages": [
+    {
+      "name": "delta-boot",
+      "navigate": "http://localhost:4174",
+      "settleMs": 8000,
+      "exprs": [
+        { "name": "favicon-probe", "expr": "JSON.stringify([...document.querySelectorAll('link[rel*=icon]')].map(x=>({rel:x.rel,href:(x.href||'').slice(0,60)})))" },
+        { "name": "delta-triangles", "expr": "(async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const a=window.__ELMA_DEBUG__&&window.__ELMA_DEBUG__.art;const s=a&&a.snapshot;return s?JSON.stringify({tier:s.tier,calls:s.calls,triangles:s.triangles,programs:s.programs}):'NO ART';})()" },
+        { "name": "delta-debug-flat", "expr": "(() => { const d=window.__ELMA_DEBUG__; if(!d)return'NO DEBUG HOOK'; const req={renderer:!!d.renderer,scene:!!d.scene,composerKey:d.composer!==undefined,camera:!!d.camera,chaptersArray:Array.isArray(d.CHAPTERS)}; return JSON.stringify({required:req,cast:d.cast,cursor:d.cursor,photoThumbs:d.photoThumbs}); })()" },
+        { "name": "storage-census", "expr": "JSON.stringify({keys:Object.keys(localStorage).filter(k=>k.includes('letters-to-elma'))})" }
+      ],
+      "shot": ".art-shots/fixround/delta-boot.png"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "stages": [
+    { "name": "d1-boot", "navigate": "http://localhost:4174/?p=fr3", "settleMs": 1700 },
+    { "name": "d2-confirm", "keys": ["Enter"], "settleMs": 3000 },
+    { "name": "d3-dismiss", "keys": ["Enter"], "settleMs": 1200 },
+    { "name": "d4-teleport-approach", "exprs": [ { "name": "tp", "expr": "(()=>{const w=window.__ELMA_DEBUG__.walk;const e=w.getExit();w.teleport(0.5,-8);return JSON.stringify({exit:e,teleported:[0.5,-8]})})()" } ], "settleMs": 500 },
+    { "name": "d5-walk-home", "keys": ["KeyW+4200"], "settleMs": 2600,
+      "exprs": [ { "name": "afterWalk", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;return JSON.stringify({cursor:c.cursor,x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ]
+    },
+    { "name": "d6-shot-next-chapter", "settleMs": 800, "shot": ".art-shots/freeroam/03-exit-fired.png" }
+  ]
+}

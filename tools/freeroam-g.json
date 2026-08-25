@@ -1,0 +1,22 @@
+{
+  "stages": [
+    { "name": "g1-boot", "navigate": "http://localhost:4174/?p=fr3", "settleMs": 1800 },
+    { "name": "g2-confirm", "keys": ["Enter"], "settleMs": 4200 },
+    { "name": "g3-cycle1", "keys": ["Enter"], "settleMs": 1900,
+      "exprs": [ { "name": "c1", "expr": "window.__ELMA_DEBUG__.walk.getEnabled()" } ] },
+    { "name": "g4-cycle2", "keys": ["Enter"], "settleMs": 1900,
+      "exprs": [ { "name": "c2", "expr": "window.__ELMA_DEBUG__.walk.getEnabled()" } ] },
+    { "name": "g5-cycle3", "keys": ["Enter"], "settleMs": 1900,
+      "exprs": [ { "name": "c3", "expr": "window.__ELMA_DEBUG__.walk.getEnabled()" } ] },
+    { "name": "g6-cycle4", "keys": ["Enter"], "settleMs": 1900,
+      "exprs": [ { "name": "c4", "expr": "window.__ELMA_DEBUG__.walk.getEnabled()" } ] },
+    { "name": "g7-settle", "settleMs": 2600 },
+    { "name": "g8-teleport",
+      "exprs": [ { "name": "post", "expr": "(()=>{const c=window.__ELMA_DEBUG__;c.walk.teleport(0.5,-8);const p=c.camera.position;return JSON.stringify({en:c.walk.getEnabled(),x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ],
+      "settleMs": 700 },
+    { "name": "g9-walk-home", "keys": ["KeyW+4500"], "settleMs": 3200 },
+    { "name": "g10-handoff-wait", "settleMs": 8000,
+      "exprs": [ { "name": "final", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;return JSON.stringify({cursor:c.cursor,en:c.walk.getEnabled(),x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ],
+      "shot": ".art-shots/freeroam/04-exit-fired.png" }
+  ]
+}

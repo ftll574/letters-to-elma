@@ -1,0 +1,9 @@
+{
+  "stages": [
+    { "name": "diag-dom", "navigate": "http://localhost:4174/?p=diag3", "settleMs": 4000,
+      "exprs": [
+        { "name": "dom", "expr": "(()=>{return JSON.stringify({url:location.href,title:document.title,scripts:Array.from(document.scripts).map(s=>s.src||('inline:'+s.textContent.slice(0,40))),bodySnippet:document.body.innerHTML.slice(0,300)});})()" }
+      ]
+    }
+  ]
+}

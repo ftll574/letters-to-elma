@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="獻給 Yorushika《Elma》的同人網頁作品——一場安靜的送信旅程。" />
+    <title>致艾爾瑪的信 — Letters to Elma</title>
+    <!-- N1: inline favicon (moon over envelope), no external asset / no 404. -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141a2b'/%3E%3Cpath d='M20.5 4.5a9.5 9.5 0 1 0 7 12.6A8 8 0 0 1 20.5 4.5z' fill='%23f2e9c8' opacity='.85'/%3E%3Cpath d='M5 17h15v8H5z' fill='%23f2e9c8'/%3E%3Cpath d='M5 17l7.5 5L20 17' fill='none' stroke='%23141a2b' stroke-width='1.3'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      // Boot-error trap (QA): records module-load/init failures so headless
+      // drivers can read window.__bootErrs after settle.
+      window.__bootErrs = [];
+      window.addEventListener('error', function (e) {
+        window.__bootErrs.push(String(e.message) + ' @ ' + String(e.filename || '') + ':' + String(e.lineno || 0));
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        window.__bootErrs.push('rejection: ' + String(e.reason));
+      });
+    </script>
+
+    <div id="loading">
+      <div class="loading-card">
+        <h1 class="loading-title">
+          致艾爾瑪的信
+          <span class="loading-sub">— Letters to Elma —</span>
+        </h1>
+        <div class="loading-dot" aria-hidden="true"></div>
+        <p class="loading-hint">正在點亮夜空……</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

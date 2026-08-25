@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "status": "KEYPROBE-4 t5 (gatekeeper qa lane) — FINAL F4 capture attempt (stationary approach)",
+    "purpose": "Halt auto-walk via KeyS take-over, creep toward points in small KeyW bursts firing Enter each step while stationary (no timing pressure), then capture F4 cell: KeyP while backdropOpen must keep shooting=false.",
+    "runner": "node tools/cdp-run.mjs 9810 tools/regress-plan-kp4.json > .art-shots/fixround/raw-kp4.json",
+    "adjudication": "F4 PASS iff some tap yields backdropOpen true AND subsequent kp4-f4 shows backdropOpen true + shooting false."
+  },
+  "stages": [
+    { "name": "kp4-setup", "navigate": "http://localhost:4174/", "settleMs": 2500,
+      "pre": [
+        { "name": "clear-save", "expr": "localStorage.clear(); 'cleared'" },
+        { "name": "inject-amy-play", "expr": "localStorage.setItem('letters-to-elma/save/v2', JSON.stringify({v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:0,shards:[],photoThumbs:[],muted:false,seenCasts:['amy'],capturedTargets:[],onboarded:true})); 'injected'" }
+      ] },
+    { "name": "kp4-boot", "navigate": "http://localhost:4174/", "settleMs": 7000,
+      "exprs": [
+        { "name": "cam0", "expr": "(()=>{const d=window.__ELMA_DEBUG__;const c=d&&d.camera;return JSON.stringify({cast:d&&d.cast,cursor:d&&d.cursor,cam:c?{x:+c.x.toFixed(2),z:+c.z.toFixed(2)}:null});})()" }
+      ] },
+    { "name": "kp4-halt", "keys": ["KeyS+500"], "settleMs": 2500,
+      "exprs": [
+        { "name": "cam1-stillness", "expr": "(()=>{const c=window.__ELMA_DEBUG__&&window.__ELMA_DEBUG__.camera;return JSON.stringify({cam:c?{x:+c.x.toFixed(2),z:+c.z.toFixed(2)}:null,pv:(()=>{const p=document.querySelector('.elma-prompt');if(!p)return false;const s=getComputedStyle(p);return /\\bis-visible\\b/.test(p.className)&&s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0';})()});})()" }
+      ] },
+
+    { "name": "kp4-creep1", "keys": ["KeyW+400"], "settleMs": 900,
+      "exprs": [
+        { "name": "creep1-state", "expr": "(()=>{const p=document.querySelector('.elma-prompt');let pv=false;if(p){const s=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0';}return JSON.stringify({pv,label:p?(p.textContent||'').replace(/\\s+/g,' ').slice(0,24):null});})()" }
+      ] },
+    { "name": "kp4-tap1", "keys": ["Enter"], "settleMs": 1300,
+      "exprs": [
+        { "name": "tap1-bd", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');return JSON.stringify({backdropOpen:!!(bd&&bd.classList.contains('is-open'))});})()" }
+      ] },
+
+    { "name": "kp4-creep2", "keys": ["KeyW+700"], "settleMs": 900,
+      "exprs": [
+        { "name": "creep2-state", "expr": "(()=>{const p=document.querySelector('.elma-prompt');let pv=false;if(p){const s=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0';}return JSON.stringify({pv,label:p?(p.textContent||'').replace(/\\s+/g,' ').slice(0,24):null});})()" }
+      ] },
+    { "name": "kp4-tap2", "keys": ["Enter"], "settleMs": 1300,
+      "exprs": [
+        { "name": "tap2-bd", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');return JSON.stringify({backdropOpen:!!(bd&&bd.classList.contains('is-open'))});})()" }
+      ] },
+
+    { "name": "kp4-creep3", "keys": ["KeyW+700"], "settleMs": 900,
+      "exprs": [
+        { "name": "creep3-state", "expr": "(()=>{const p=document.querySelector('.elma-prompt');let pv=false;if(p){const s=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0';}return JSON.stringify({pv,label:p?(p.textContent||'').replace(/\\s+/g,' ').slice(0,24):null});})()" }
+      ] },
+    { "name": "kp4-tap3", "keys": ["Enter"], "settleMs": 1400,
+      "exprs": [
+        { "name": "tap3-bd", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');const bdOpen=!!(bd&&bd.classList.contains('is-open'));const p=document.querySelector('.elma-prompt');let pv=false;if(p){const s=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0';}return JSON.stringify({backdropOpen:bdOpen,pv});})()" }
+      ] },
+
+    { "name": "kp4-f4", "keys": ["KeyP"], "settleMs": 1200,
+      "exprs": [
+        { "name": "f4-cell", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');const bdOpen=!!(bd&&bd.classList.contains('is-open'));const e=document.querySelector('[class*=photo-ui]');const shooting=!!(e&&/\\bis-shooting\\b/.test(typeof e.className==='string'?e.className:''));return JSON.stringify({backdropOpen:bdOpen,shooting,f4Blocked:bdOpen&&!shooting});})()" }
+      ],
+      "shot": ".art-shots/fixround/kp4-f4.png" },
+    { "name": "kp4-esc", "keys": ["Escape"], "settleMs": 1000,
+      "exprs": [
+        { "name": "closed-check", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');return JSON.stringify({backdropOpen:!!(bd&&bd.classList.contains('is-open'))});})()" }
+      ] },
+    { "name": "kp4-positive", "keys": ["KeyP"], "settleMs": 1100,
+      "exprs": [
+        { "name": "p-positive", "expr": "(()=>{const e=document.querySelector('[class*=photo-ui]');const shooting=!!(e&&/\\bis-shooting\\b/.test(typeof e.className==='string'?e.className:''));return JSON.stringify({found:!!e,shooting});})()" }
+      ],
+      "shot": ".art-shots/fixround/kp4-positive.png" }
+  ]
+}

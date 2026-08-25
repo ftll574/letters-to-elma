@@ -1,0 +1,13 @@
+{
+  "stages": [
+    { "name": "c1-boot", "navigate": "http://localhost:4174/?p=fr3", "settleMs": 1700 },
+    { "name": "c2-confirm", "keys": ["Enter"], "settleMs": 3200,
+      "exprs": [ { "name": "pA", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;let sv=null;try{sv=JSON.parse(localStorage.getItem('letters-to-elma/save/v2'))}catch(e){};return JSON.stringify({cast:c.cast,cursor:c.cursor,x:+p.x.toFixed(2),z:+p.z.toFixed(2),saveCast:sv&&sv.cast,order:sv&&sv.order,saveCursor:sv&&sv.cursor})})()" } ] },
+    { "name": "c3-dismiss", "keys": ["Enter"], "settleMs": 1300,
+      "exprs": [ { "name": "pB", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;return JSON.stringify({cast:c.cast,cursor:c.cursor,x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ] },
+    { "name": "c4-w-short", "keys": ["KeyW+2500"], "settleMs": 600,
+      "exprs": [ { "name": "pC", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;return JSON.stringify({cursor:c.cursor,x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ] },
+    { "name": "c5-w-long", "keys": ["KeyW+15000"], "settleMs": 2600,
+      "exprs": [ { "name": "pD", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;return JSON.stringify({cursor:c.cursor,x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ] }
+  ]
+}

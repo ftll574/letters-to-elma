@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "status": "KEYPROBE-2 t5 (gatekeeper qa lane) — deterministic letter-open attempt",
+    "purpose": "Catch a prompt at its visibility EDGE (poll expr resolves the moment .elma-prompt.is-visible appears; auto-walk crosses a ~2.4u radius in <1s at ~5u/s) and fire Enter from the NEXT stage within ~100ms. Successful open signature per src/core/ui.ts:273-275: [class*=backdrop] gains is-open AND prompt goes dark.",
+    "runner": "node tools/cdp-run.mjs 9810 tools/regress-plan-kp2.json > .art-shots/fixround/raw-kp2.json",
+    "adjudication": "openCount here counts backdrop.is-open; if pv-wait resolved label X and post shows backdropOpen true -> PASS chain, F4 rows follow. If pv true continuously around tap and backdrop never opens across all 3 cycles -> QA-FR defect candidate (strong evidence)."
+  },
+  "stages": [
+    { "name": "kp2-setup", "navigate": "http://localhost:4174/", "settleMs": 2500,
+      "pre": [
+        { "name": "clear-save", "expr": "localStorage.clear(); 'cleared'" },
+        { "name": "inject-amy-play", "expr": "localStorage.setItem('letters-to-elma/save/v2', JSON.stringify({v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:0,shards:[],photoThumbs:[],muted:false,seenCasts:['amy'],capturedTargets:[],onboarded:true})); 'injected'" }
+      ] },
+    { "name": "kp2-boot", "navigate": "http://localhost:4174/", "settleMs": 7000,
+      "exprs": [
+        { "name": "play-direct-verify", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d&&d.cast,cursor:d&&d.cursor});})()" }
+      ] },
+
+    { "name": "kp2-wait1", "settleMs": 200,
+      "exprs": [
+        { "name": "await-pv1", "expr": "(async()=>{for(let i=0;i<160;i++){const p=document.querySelector('.elma-prompt');if(p){const c=getComputedStyle(p);const ok=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';if(ok)return JSON.stringify({label:(p.textContent||'').replace(/\\s+/g,' ').slice(0,24)});}await new Promise(r=>setTimeout(r,150));}return JSON.stringify({timeout:true});})()" }
+      ] },
+    { "name": "kp2-tap1", "keys": ["Enter"], "settleMs": 1300,
+      "exprs": [
+        { "name": "post1", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');const bdOpen=!!(bd&&bd.classList.contains('is-open'));const p=document.querySelector('.elma-prompt');let pv=false;if(p){const c=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';}const d=window.__ELMA_DEBUG__;return JSON.stringify({backdropOpen:bdOpen,promptVis:pv,label:p?(p.textContent||'').replace(/\\s+/g,' ').slice(0,24):null,shardIds:d&&d.shardIds});})()" }
+      ] },
+
+    { "name": "kp2-wait2", "settleMs": 200,
+      "exprs": [
+        { "name": "await-pv2", "expr": "(async()=>{for(let i=0;i<160;i++){const p=document.querySelector('.elma-prompt');if(p){const c=getComputedStyle(p);const ok=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';if(ok)return JSON.stringify({label:(p.textContent||'').replace(/\\s+/g,' ').slice(0,24)});}await new Promise(r=>setTimeout(r,150));}return JSON.stringify({timeout:true});})()" }
+      ] },
+    { "name": "kp2-tap2", "keys": ["Enter"], "settleMs": 1300,
+      "exprs": [
+        { "name": "post2", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');const bdOpen=!!(bd&&bd.classList.contains('is-open'));const p=document.querySelector('.elma-prompt');let pv=false;if(p){const c=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';}const d=window.__ELMA_DEBUG__;return JSON.stringify({backdropOpen:bdOpen,promptVis:pv,label:p?(p.textContent||'').replace(/\\s+/g,' ').slice(0,24):null,shardIds:d&&d.shardIds});})()" }
+      ] },
+
+    { "name": "kp2-wait3", "settleMs": 200,
+      "exprs": [
+        { "name": "await-pv3", "expr": "(async()=>{for(let i=0;i<160;i++){const p=document.querySelector('.elma-prompt');if(p){const c=getComputedStyle(p);const ok=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';if(ok)return JSON.stringify({label:(p.textContent||'').replace(/\\s+/g,' ').slice(0,24)});}await new Promise(r=>setTimeout(r,150));}return JSON.stringify({timeout:true});})()" }
+      ] },
+    { "name": "kp2-tap3", "keys": ["Enter"], "settleMs": 1300,
+      "exprs": [
+        { "name": "post3", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');const bdOpen=!!(bd&&bd.classList.contains('is-open'));const p=document.querySelector('.elma-prompt');let pv=false;if(p){const c=getComputedStyle(p);pv=/\\bis-visible\\b/.test(p.className)&&c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0';}const d=window.__ELMA_DEBUG__;return JSON.stringify({backdropOpen:bdOpen,promptVis:pv,label:p?(p.textContent||'').replace(/\\s+/g,' ').slice(0,24):null,shardIds:d&&d.shardIds});})()" }
+      ] },
+
+    { "name": "kp2-f4b", "keys": ["KeyP"], "settleMs": 1100,
+      "exprs": [
+        { "name": "gate-check", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');const bdOpen=!!(bd&&bd.classList.contains('is-open'));const e=document.querySelector('[class*=photo-ui]');const shooting=!!(e&&/\\bis-shooting\\b/.test(typeof e.className==='string'?e.className:''));return JSON.stringify({backdropOpen:bdOpen,shooting});})()" }
+      ],
+      "shot": ".art-shots/fixround/kp2-f4b.png" },
+    { "name": "kp2-f4c", "keys": ["Escape"], "settleMs": 900,
+      "exprs": [
+        { "name": "closed-check", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');return JSON.stringify({backdropOpen:!!(bd&&bd.classList.contains('is-open'))});})()" }
+      ] },
+    { "name": "kp2-f4d", "keys": ["KeyP"], "settleMs": 1100,
+      "exprs": [
+        { "name": "p-positive", "expr": "(()=>{const e=document.querySelector('[class*=photo-ui]');const shooting=!!(e&&/\\bis-shooting\\b/.test(typeof e.className==='string'?e.className:''));return JSON.stringify({found:!!e,shooting});})()" }
+      ],
+      "shot": ".art-shots/fixround/kp2-f4d.png" },
+    { "name": "kp2-close-final", "keys": ["Escape"], "settleMs": 800,
+      "exprs": [
+        { "name": "cleanup-check", "expr": "(()=>{const bd=document.querySelector('[class*=backdrop]');return JSON.stringify({backdropOpen:!!(bd&&bd.classList.contains('is-open'))});})()" }
+      ] }
+  ]
+}

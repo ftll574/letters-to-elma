@@ -1,0 +1,12 @@
+{
+  "stages": [
+    { "name": "s-inject", "navigate": "http://localhost:4174/?p=w6i3", "settleMs": 1500,
+      "exprs": [
+        { "name": "inject", "expr": "(()=>{const s={v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:3,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true};localStorage.setItem('letters-to-elma/save/v2',JSON.stringify(s));setTimeout(()=>location.reload(),30);return 'injected';})()" } ] },
+    { "name": "t-lake-high-any", "navigate": "http://localhost:4174/?p=w6c3", "settleMs": 6500,
+      "exprs": [
+        { "name": "highAny", "expr": "(()=>{const d=window.__ELMA_DEBUG__;const out=[];d.scene&&d.scene.updateMatrixWorld(true);d.scene.traverse(o=>{if(o.isMesh){const y=o.matrixWorld.elements[13];if(y>30)out.push({t:o.material.type,c:o.material.color?o.material.color.getHexString():null,y:+y.toFixed(1)});}});return JSON.stringify(out.slice(0,10));})()" }
+      ]
+    }
+  ]
+}

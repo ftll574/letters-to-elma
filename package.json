@@ -1,0 +1,21 @@
+{
+  "name": "letters-to-elma",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "致艾爾瑪的信 — Letters to Elma: fan-made web tribute inspired by Yorushika's Elma.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.185.4",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

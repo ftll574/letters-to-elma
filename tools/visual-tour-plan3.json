@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "status": "TOUR-v3",
+    "purpose": "Six-chapter visual tour v3: injection via EXPRS (proven working) instead of broken pre[]. Each stage: navigate fresh (?p=v3N) -> expr[0] injects amy@cursorN + schedules reload(30ms) -> settle already elapsed so expr runs ~immediately; the NEXT stage's navigation is the real reload that reads the injected save. Final stage injects ch5 then reloads via a trailing no-op wait stage.",
+    "artifact": "dist/assets/index-DHk_cK3E.js",
+    "lane": "chrome :9801 profile %TEMP%\\elma-mw",
+    "provenance": ".art-shots/tour/raw-tour3.json"
+  },
+  "stages": [
+    { "name": "s0-inject-ch0", "navigate": "http://localhost:4174/?p=v3i0", "settleMs": 1500,
+      "exprs": [
+        { "name": "inject-ch0", "expr": "(()=>{const s={v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:0,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true};localStorage.setItem('letters-to-elma/save/v2',JSON.stringify(s));setTimeout(()=>location.reload(),30);return 'injected';})()" } ] },
+    { "name": "t0-rainfield", "navigate": "http://localhost:4174/?p=v3c0", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch0-rainfield.png" },
+    { "name": "s1-inject-ch1", "navigate": "http://localhost:4174/?p=v3i1", "settleMs": 1500,
+      "exprs": [
+        { "name": "inject-ch1", "expr": "(()=>{const s={v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:1,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true};localStorage.setItem('letters-to-elma/save/v2',JSON.stringify(s));setTimeout(()=>location.reload(),30);return 'injected';})()" } ] },
+    { "name": "t1-meadow", "navigate": "http://localhost:4174/?p=v3c1", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch1-meadow.png" },
+    { "name": "s2-inject-ch2", "navigate": "http://localhost:4174/?p=v3i2", "settleMs": 1500,
+      "exprs": [
+        { "name": "inject-ch2", "expr": "(()=>{const s={v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:2,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true};localStorage.setItem('letters-to-elma/save/v2',JSON.stringify(s));setTimeout(()=>location.reload(),30);return 'injected';})()" } ] },
+    { "name": "t2-auroraforest", "navigate": "http://localhost:4174/?p=v3c2", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch2-auroraforest.png" },
+    { "name": "s3-inject-ch3", "navigate": "http://localhost:4174/?p=v3i3", "settleMs": 1500,
+      "exprs": [
+        { "name": "inject-ch3", "expr": "(()=>{const s={v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:3,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true};localStorage.setItem('letters-to-elma/save/v2',JSON.stringify(s));setTimeout(()=>location.reload(),30);return 'injected';})()" } ] },
+    { "name": "t3-lake", "navigate": "http://localhost:4174/?p=v3c3", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch3-lake.png" },
+    { "name": "s4-inject-ch4", "navigate": "http://localhost:4174/?p=v3i4", "settleMs": 1500,
+      "exprs": [
+        { "name": "inject-ch4", "expr": "(()=>{const s={v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:4,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true};localStorage.setItem('letters-to-elma/save/v2',JSON.stringify(s));setTimeout(()=>location.reload(),30);return 'injected';})()" } ] },
+    { "name": "t4-harbor", "navigate": "http://localhost:4174/?p=v3c4", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch4-harbor.png" },
+    { "name": "s5-inject-ch5", "navigate": "http://localhost:4174/?p=v3i5", "settleMs": 1500,
+      "exprs": [
+        { "name": "inject-ch5", "expr": "(()=>{const s={v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:5,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true};localStorage.setItem('letters-to-elma/save/v2',JSON.stringify(s));setTimeout(()=>location.reload(),30);return 'injected';})()" } ] },
+    { "name": "t5-snowfield", "navigate": "http://localhost:4174/?p=v3c5", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch5-snowfield.png" }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "stages": [
+    {
+      "name": "prep-clear-save",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 3000,
+      "pre": [
+        { "name": "clear-save", "expr": "localStorage.clear(); 'cleared'" }
+      ]
+    },
+    {
+      "name": "boot-fresh",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 7000,
+      "exprs": [
+        { "name": "debug-flat", "expr": "(() => { const d = window.__ELMA_DEBUG__; return d ? JSON.stringify({ cast: d.cast, cursor: d.cursor, shardCollected: d.shardCollected }) : 'NO DEBUG HOOK'; })()" },
+        { "name": "reveal-card-open", "expr": "!!document.querySelector('.elma-reveal-card')" }
+      ],
+      "shot": ".art-shots/bughunt/r2-01-boot.png"
+    },
+    {
+      "name": "confirm-enter",
+      "settleMs": 400,
+      "keys": ["Enter"],
+      "exprs": [
+        { "name": "settle-4s", "expr": "new Promise(r => setTimeout(() => r('ok'), 4000))" },
+        { "name": "cast-after-confirm", "expr": "window.__ELMA_DEBUG__.cast" },
+        { "name": "overlay-probe", "expr": "(() => { const els = [...document.querySelectorAll('[class*=fade],[class*=overlay],[class*=veil],[class*=transition]')]; return els.map(e => { const c = getComputedStyle(e); return { cls: typeof e.className === 'string' ? e.className : '(svg)', op: c.opacity, vis: c.visibility, disp: c.display, pe: c.pointerEvents }; }); })()" },
+        { "name": "art-snapshot-1", "expr": "(() => { const a = window.__ELMA_DEBUG__.art; if (!a) return 'no art'; const s = typeof a.snapshot === 'function' ? a.snapshot() : a.snapshot; return JSON.stringify(s); })()" },
+        { "name": "scene-traverse", "expr": "(() => { const s = window.__ELMA_DEBUG__.scene; if (!s) return 'no scene'; let n = 0; s.traverse(() => n++); const kids = []; for (const c of s.children) kids.push(c.type + ':' + (c.name || '?')); return JSON.stringify({ total: n, topLevel: kids.slice(0, 20) }); })()" },
+        { "name": "camera-pos-1", "expr": "(() => { const s = window.__ELMA_DEBUG__.scene; if (!s) return 'no scene'; let cam = null; s.traverse(o => { if (o.isCamera) cam = o; }); return cam ? JSON.stringify({ x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), fov: cam.fov }) : 'no cam in scene graph'; })()" },
+        { "name": "prompt-scan", "expr": "[...document.querySelectorAll('[class*=prompt]')].map(e => ({ vis: e.className.includes('is-visible'), text: e.textContent }))" },
+        { "name": "save-blob", "expr": "(localStorage.getItem('letters-to-elma/save/v2') || 'EMPTY').slice(0, 300)" }
+      ],
+      "shot": ".art-shots/bughunt/r2-02-black.png"
+    },
+    {
+      "name": "liveness-delta",
+      "settleMs": 4000,
+      "exprs": [
+        { "name": "art-snapshot-2-delta-check", "expr": "(() => { const a = window.__ELMA_DEBUG__.art; const s = typeof a.snapshot === 'function' ? a.snapshot() : a.snapshot; return JSON.stringify(s); })()" }
+      ],
+      "shot": ".art-shots/bughunt/r2-03-still.png"
+    },
+    {
+      "name": "hold-w-3s",
+      "settleMs": 200,
+      "keys": ["KeyW+3000"],
+      "exprs": [
+        { "name": "settle-0.5s", "expr": "new Promise(r => setTimeout(() => r('ok'), 500))" },
+        { "name": "camera-pos-after-walk", "expr": "(() => { const s = window.__ELMA_DEBUG__.scene; let cam = null; s.traverse(o => { if (o.isCamera) cam = o; }); return cam ? JSON.stringify({ x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2) }) : 'no cam'; })()" },
+        { "name": "cursor-after-walk", "expr": "window.__ELMA_DEBUG__.cursor" },
+        { "name": "art-snapshot-3", "expr": "(() => { const a = window.__ELMA_DEBUG__.art; const s = typeof a.snapshot === 'function' ? a.snapshot() : a.snapshot; return JSON.stringify(s); })()" }
+      ],
+      "shot": ".art-shots/bughunt/r2-04-after-w.png"
+    }
+  ]
+}

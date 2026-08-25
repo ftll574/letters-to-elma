@@ -1,0 +1,76 @@
+{
+  "stages": [
+    {
+      "name": "prep-clear-save",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 3000,
+      "pre": [
+        { "name": "clear-save", "expr": "localStorage.clear(); 'cleared'" }
+      ]
+    },
+    {
+      "name": "boot-fresh",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 7000,
+      "exprs": [
+        { "name": "debug-flat", "expr": "(() => { const d = window.__ELMA_DEBUG__; return JSON.stringify({ cast: d.cast, cursor: d.cursor, hasCam: !!d.camera }); })()" },
+        { "name": "reveal-card-open", "expr": "!!document.querySelector('.elma-reveal-card')" }
+      ],
+      "shot": ".art-shots/fixround/f3-01-boot.png"
+    },
+    {
+      "name": "confirm-enter",
+      "settleMs": 400,
+      "keys": ["Enter"],
+      "exprs": [
+        { "name": "settle-4s", "expr": "new Promise(r => setTimeout(() => r('ok'), 4000))" },
+        { "name": "cast", "expr": "window.__ELMA_DEBUG__.cast" },
+        { "name": "cam-pos-1", "expr": "(() => { const c = window.__ELMA_DEBUG__.camera; return c ? JSON.stringify({ x: +c.position.x.toFixed(2), y: +c.position.y.toFixed(2), z: +c.position.z.toFixed(2) }) : 'NO CAM FIELD'; })()" },
+        { "name": "save-blob", "expr": "(localStorage.getItem('letters-to-elma/save/v2') || 'EMPTY').slice(0, 260)" }
+      ],
+      "shot": ".art-shots/fixround/f3-02-ch0.png"
+    },
+    {
+      "name": "auto-walk-drift-6s",
+      "settleMs": 6000,
+      "exprs": [
+        { "name": "cam-pos-2-autowalk", "expr": "(() => { const c = window.__ELMA_DEBUG__.camera; return JSON.stringify({ x: +c.position.x.toFixed(2), y: +c.position.y.toFixed(2), z: +c.position.z.toFixed(2) }); })()" },
+        { "name": "prompt-scan-autowalk", "expr": "[...document.querySelectorAll('[class*=prompt]')].map(e => ({ vis: e.className.includes('is-visible'), text: e.textContent }))" },
+        { "name": "cursor", "expr": "window.__ELMA_DEBUG__.cursor" }
+      ],
+      "shot": ".art-shots/fixround/f3-03-drift.png"
+    },
+    {
+      "name": "manual-boost-w-3s",
+      "settleMs": 200,
+      "keys": ["KeyW+3000"],
+      "exprs": [
+        { "name": "settle-0.5s", "expr": "new Promise(r => setTimeout(() => r('ok'), 500))" },
+        { "name": "cam-pos-3-after-w", "expr": "(() => { const c = window.__ELMA_DEBUG__.camera; return JSON.stringify({ x: +c.position.x.toFixed(2), y: +c.position.y.toFixed(2), z: +c.position.z.toFixed(2) }); })()" },
+        { "name": "prompt-scan-after-w", "expr": "[...document.querySelectorAll('[class*=prompt]')].map(e => ({ vis: e.className.includes('is-visible'), text: e.textContent }))" }
+      ],
+      "shot": ".art-shots/fixround/f3-04-after-w.png"
+    },
+    {
+      "name": "keep-walking-for-prompt",
+      "settleMs": 8000,
+      "exprs": [
+        { "name": "prompt-scan-later", "expr": "[...document.querySelectorAll('[class*=prompt]')].map(e => ({ vis: e.className.includes('is-visible'), text: e.textContent }))" },
+        { "name": "cam-pos-4", "expr": "(() => { const c = window.__ELMA_DEBUG__.camera; return JSON.stringify({ x: +c.position.x.toFixed(2), y: +c.position.y.toFixed(2), z: +c.position.z.toFixed(2) }); })()" }
+      ],
+      "shot": ".art-shots/fixround/f3-05-later.png"
+    },
+    {
+      "name": "reload-resume",
+      "navigate": "http://localhost:4174/",
+      "settleMs": 7000,
+      "exprs": [
+        { "name": "resume-cast", "expr": "window.__ELMA_DEBUG__.cast" },
+        { "name": "resume-cursor", "expr": "window.__ELMA_DEBUG__.cursor" },
+        { "name": "reveal-shown-instead?", "expr": "!!document.querySelector('.elma-reveal-card')" },
+        { "name": "save-blob-final", "expr": "(localStorage.getItem('letters-to-elma/save/v2') || 'EMPTY').slice(0, 260)" }
+      ],
+      "shot": ".art-shots/fixround/f3-06-reload.png"
+    }
+  ]
+}

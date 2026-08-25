@@ -1,0 +1,91 @@
+{
+  "stages": [
+    { "name": "01-boot", "navigate": "http://localhost:4174/", "settleMs": 7000,
+      "exprs": [
+        { "name": "CP-1-presence-types", "expr": "(()=>{const d=window.__ELMA_DEBUG__,T={cast:'string',cursor:'number',order:'object',shardCollected:'number',shardTotal:'number',shardIds:'object',photoThumbs:'number',capturedTargets:'object',qualityTier:'string'},k=Object.keys(T);return JSON.stringify({carried:{renderer:!!d.renderer,scene:!!d.scene,composer:!!d.composer,chapters:d.CHAPTERS&&d.CHAPTERS.length},missing:k.filter(x=>!(x in d)),badTypes:k.filter(x=>typeof d[x]!==T[x])})})()" },
+        { "name": "CP-3-order-shape", "expr": "window.__ELMA_DEBUG__.order.join('>')" },
+        { "name": "CP-7-tier-read", "expr": "(()=>{const d=window.__ELMA_DEBUG__,i=d.renderer.info.render;return JSON.stringify({tier:d.qualityTier,calls:i.calls,tris:i.triangles})})()" },
+        { "name": "CP-11a-art-surface", "expr": "(()=>{const d=window.__ELMA_DEBUG__,a=d.art||{};return JSON.stringify({qualityKeys:Object.keys(a.quality||{}),tierLabelType:typeof a.tierLabel,setQualityType:typeof a.setQuality,snapshotKeys:a.snapshot?Object.keys(a.snapshot):null,tierLabelNow:a.tierLabel?a.tierLabel():null,snapshotValues:a.snapshot?{tier:a.snapshot.tier,calls:a.snapshot.calls,triangles:a.snapshot.triangles,programs:a.snapshot.programs}:null})})()" },
+        { "name": "CP-8-save-census-pre", "expr": "(()=>{const keys=Object.keys(localStorage).filter(k=>k.includes('letters-to-elma')),s=JSON.parse(localStorage.getItem('letters-to-elma/save/v2')||'null');return JSON.stringify({keys,schema:s?Object.keys(s).sort():null,v:s&&s.v})})()" }
+      ],
+      "shot": ".art-shots/cp-lane/01-boot.png" },
+
+    { "name": "02-dist-1", "navigate": "http://localhost:4174/", "settleMs": 2600, "exprs": [{ "name": "CP-2-cast", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "03-dist-2", "navigate": "http://localhost:4174/", "settleMs": 2600, "exprs": [{ "name": "CP-2-cast", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "04-dist-3", "navigate": "http://localhost:4174/", "settleMs": 2600, "exprs": [{ "name": "CP-2-cast", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "05-dist-4", "navigate": "http://localhost:4174/", "settleMs": 2600, "exprs": [{ "name": "CP-2-cast", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "06-dist-5", "navigate": "http://localhost:4174/", "settleMs": 2600, "exprs": [{ "name": "CP-2-cast", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "07-dist-6", "navigate": "http://localhost:4174/", "settleMs": 2600, "exprs": [{ "name": "CP-2-cast", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "08-dist-7", "navigate": "http://localhost:4174/", "settleMs": 2600, "exprs": [{ "name": "CP-2-cast", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "09-dist-8", "navigate": "http://localhost:4174/", "settleMs": 2600, "exprs": [{ "name": "CP-2-cast", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "10-dist-9", "navigate": "http://localhost:4174/", "settleMs": 2600, "exprs": [{ "name": "CP-2-cast", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+    { "name": "11-dist-10", "navigate": "http://localhost:4174/", "settleMs": 2600, "exprs": [{ "name": "CP-2-cast", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,valid:d.cast==='amy'||d.cast==='elma'})})()" }] },
+
+    { "name": "12-ui-inventory", "settleMs": 500,
+      "exprs": [
+        { "name": "buttons-and-ui-nodes", "expr": "(()=>{const bs=[...document.querySelectorAll('button,[role=\\\"button\\\"]')].map(b=>({t:(b.textContent||'').trim().slice(0,48),vis:!!(b.offsetWidth||b.offsetHeight)}));return JSON.stringify({n:bs.length,bs,dataElmaNodes:document.querySelectorAll('[data-elma-ui]').length})})()" }
+      ] },
+    { "name": "13-click-start",
+      "exprs": [
+        { "name": "click-primary-button", "expr": "(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetWidth||x.offsetHeight);if(b){const l=(b.textContent||'').trim();b.click();return 'clicked:['+l+']'}return 'no-visible-button'})()" }
+      ] },
+    { "name": "14-post-start", "settleMs": 3200,
+      "exprs": [
+        { "name": "state-after-start", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor,order:d.order.join('>'),qualityTier:d.qualityTier,canvas:!!document.querySelector('canvas')})})()" }
+      ],
+      "shot": ".art-shots/cp-lane/14-post-start.png" },
+    { "name": "15-walk-hold",
+      "pre": [
+        { "name": "keydown-W", "expr": "(()=>{const o={key:'w',code:'KeyW',keyCode:87,bubbles:true};window.dispatchEvent(new KeyboardEvent('keydown',o));document.dispatchEvent(new KeyboardEvent('keydown',o));return 'W-down'})()" }
+      ],
+      "settleMs": 4500,
+      "exprs": [
+        { "name": "cursor-during-walk", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cursor:d.cursor,shardCollected:d.shardCollected})})()" }
+      ] },
+    { "name": "16-photo-open",
+      "pre": [
+        { "name": "keyup-W", "expr": "(()=>{const o={key:'w',code:'KeyW',keyCode:87,bubbles:true};window.dispatchEvent(new KeyboardEvent('keyup',o));document.dispatchEvent(new KeyboardEvent('keyup',o));return 'W-up'})()" },
+        { "name": "keydown-P", "expr": "(()=>{const o={key:'p',code:'KeyP',keyCode:80,bubbles:true};window.dispatchEvent(new KeyboardEvent('keydown',o));document.dispatchEvent(new KeyboardEvent('keydown',o));return 'P-down'})()" }
+      ],
+      "settleMs": 1500,
+      "exprs": [
+        { "name": "viewfinder-markers", "expr": "(()=>{return JSON.stringify({markers:document.querySelectorAll('.photo-marker').length,hint:(document.querySelector('.photo-hint,[data-elma-ui*=photo],.viewfinder')?.textContent||'').trim().slice(0,60)})})()" }
+      ],
+      "shot": ".art-shots/cp-lane/16-viewfinder.png" },
+    { "name": "17-photo-shutter",
+      "pre": [
+        { "name": "keyup-P", "expr": "(()=>{const o={key:'p',code:'KeyP',keyCode:80,bubbles:true};window.dispatchEvent(new KeyboardEvent('keyup',o));document.dispatchEvent(new KeyboardEvent('keyup',o));return 'P-up'})()" },
+        { "name": "keydown-P-again", "expr": "(()=>{const o={key:'p',code:'KeyP',keyCode:80,bubbles:true};window.dispatchEvent(new KeyboardEvent('keydown',o));setTimeout(()=>{const u={key:'p',code:'KeyP',keyCode:80,bubbles:true};window.dispatchEvent(new KeyboardEvent('keyup',u));document.dispatchEvent(new KeyboardEvent('keyup',u))},120);return 'P-tap'})()" }
+      ],
+      "settleMs": 1800,
+      "exprs": [
+        { "name": "CP-6-photo-pipeline", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({thumbs:d.photoThumbs,targets:d.capturedTargets,dupes:d.capturedTargets.length!==new Set(d.capturedTargets).size})})()" }
+      ] },
+    { "name": "18-S16-quality-medium",
+      "exprs": [
+        { "name": "setQuality-medium-read", "expr": "(()=>{const d=window.__ELMA_DEBUG__;d.art.setQuality('medium');return JSON.stringify({flat:d.qualityTier,label:d.art.tierLabel(),snap:{tier:d.art.snapshot.tier,calls:d.art.snapshot.calls,triangles:d.art.snapshot.triangles,programs:d.art.snapshot.programs}})})()" }
+      ] },
+    { "name": "19-S16-quality-low",
+      "exprs": [
+        { "name": "setQuality-low-read", "expr": "(()=>{const d=window.__ELMA_DEBUG__;d.art.setQuality('low');return JSON.stringify({flat:d.qualityTier,label:d.art.tierLabel(),snap:{tier:d.art.snapshot.tier,calls:d.art.snapshot.calls,triangles:d.art.snapshot.triangles}})})()" }
+      ] },
+    { "name": "20-S16-restore-high",
+      "exprs": [
+        { "name": "setQuality-high-restore", "expr": "(()=>{const d=window.__ELMA_DEBUG__;d.art.setQuality('high');return JSON.stringify({flat:d.qualityTier,label:d.art.tierLabel()})})()" },
+        { "name": "CP-11b-med-input-guard", "expr": "(()=>{try{window.__ELMA_DEBUG__.art.setQuality('med');return 'NO-THROW: med accepted'}catch(e){return 'THROWS(as-designed):'+String(e.message||e).slice(0,80)}})()" }
+      ] },
+    { "name": "21-plant-corrupt-key",
+      "exprs": [
+        { "name": "CP-9-set-bogus", "expr": "(()=>{localStorage.setItem('letters-to-elma/save/v2','{\"v\":2,\"cast\":\"bogus\"}');return 'planted:'+localStorage.getItem('letters-to-elma/save/v2')})()" }
+      ] },
+    { "name": "22-reload-after-corrupt", "navigate": "http://localhost:4174/", "settleMs": 6000,
+      "exprs": [
+        { "name": "CP-9-post-reload-state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,castValid:d.cast==='amy'||d.cast==='elma',shardCollected:d.shardCollected,storedNow:localStorage.getItem('letters-to-elma/save/v2')})})()" }
+      ],
+      "shot": ".art-shots/cp-lane/22-after-corrupt-reload.png" },
+    { "name": "23-cleanup",
+      "exprs": [
+        { "name": "cleanup-and-final-census", "expr": "(()=>{localStorage.removeItem('letters-to-elma/save/v2');return JSON.stringify({remaining:Object.keys(localStorage).filter(k=>k.includes('letters-to-elma'))})})()" }
+      ] }
+  ]
+}

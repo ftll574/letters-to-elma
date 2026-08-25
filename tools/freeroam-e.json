@@ -1,0 +1,19 @@
+{
+  "stages": [
+    { "name": "e1-boot", "navigate": "http://localhost:4174/?p=fr3", "settleMs": 1800 },
+    { "name": "e2-confirm", "keys": ["Enter"], "settleMs": 4200 },
+    { "name": "e3-dismiss-a", "keys": ["Enter"], "settleMs": 1600 },
+    { "name": "e4-dismiss-b", "keys": ["Enter"], "settleMs": 1600 },
+    { "name": "e5-choreo-wait", "settleMs": 5500 },
+    { "name": "e6-probe-pre",
+      "exprs": [ { "name": "pre", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;return JSON.stringify({en:c.walk.getEnabled(),x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ] },
+    { "name": "e7-teleport",
+      "exprs": [ { "name": "post", "expr": "(()=>{const c=window.__ELMA_DEBUG__;c.walk.teleport(0.5,-8);const p=c.camera.position;return JSON.stringify({en:c.walk.getEnabled(),x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ],
+      "settleMs": 700 },
+    { "name": "e8-probe-settled",
+      "exprs": [ { "name": "settled", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;return JSON.stringify({en:c.walk.getEnabled(),x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ] },
+    { "name": "e9-walk-home", "keys": ["KeyW+4500"], "settleMs": 3200,
+      "exprs": [ { "name": "after", "expr": "(()=>{const c=window.__ELMA_DEBUG__;const p=c.camera.position;return JSON.stringify({cursor:c.cursor,en:c.walk.getEnabled(),x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ]
+    }
+  ]
+}

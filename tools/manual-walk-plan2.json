@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "status": "VERIFY",
+    "purpose": "PASS A (movement) + PASS B (idle nudge) for user-directed pure-manual walking. Fresh profile, cache-busted navigations (?p=N) so every stage navigation is a real load.",
+    "artifact": "dist/assets/index-DHk_cK3E.js",
+    "lane": "chrome :9801 headless=new profile %TEMP%\\elma-mw",
+    "provenance": ".art-shots/manualwalk/raw-manual2.json"
+  },
+  "stages": [
+    { "name": "A01-fresh-boot", "navigate": "http://localhost:4174/?p=1", "settleMs": 3200,
+      "exprs": [
+        { "name": "fresh-state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d?d.cast:null,autoWalk:d&&d.walk?d.walk.autoWalk:'NO_HANDLE',revealTitle:document.body.innerText.includes('夜色已經決定了。')});})()" },
+        { "name": "body-class", "expr": "document.body.className" }
+      ],
+      "shot": ".art-shots/manualwalk/A01-fresh.png" },
+    { "name": "A02-confirm-reveal", "keys": ["Enter"], "settleMs": 3500,
+      "exprs": [
+        { "name": "post-reveal", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor,onboardingTeachesHold:document.body.innerText.includes('按住 W 或 ↑')});})()" }
+      ],
+      "shot": ".art-shots/manualwalk/A02-onboard.png" },
+    { "name": "A03-dismiss-onboard", "keys": ["Enter"], "settleMs": 1500,
+      "exprs": [
+        { "name": "pos-a", "expr": "(()=>{const c=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+c.x.toFixed(2),y:+c.y.toFixed(2),z:+c.z.toFixed(2)});})()" },
+        { "name": "body-class", "expr": "document.body.className" } ] },
+    { "name": "A04-idle-5s", "settleMs": 5200,
+      "exprs": [
+        { "name": "pos-b", "expr": "(()=>{const c=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+c.x.toFixed(2),y:+c.y.toFixed(2),z:+c.z.toFixed(2)});})()" } ] },
+    { "name": "A05-idle-confirm-static", "settleMs": 1200,
+      "exprs": [
+        { "name": "pos-c", "expr": "(()=>{const c=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+c.x.toFixed(2),y:+c.y.toFixed(2),z:+c.z.toFixed(2)});})()" } ],
+      "shot": ".art-shots/manualwalk/A05-static.png" },
+    { "name": "A06-hold-w-2s", "keys": ["KeyW+2000"], "settleMs": 400,
+      "exprs": [
+        { "name": "pos-d-after-hold", "expr": "(()=>{const c=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+c.x.toFixed(2),y:+c.y.toFixed(2),z:+c.z.toFixed(2)});})()" } ],
+      "shot": ".art-shots/manualwalk/A06-moved.png" },
+    { "name": "A07-after-release", "settleMs": 1800,
+      "exprs": [
+        { "name": "pos-e-released", "expr": "(()=>{const c=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+c.x.toFixed(2),y:+c.y.toFixed(2),z:+c.z.toFixed(2)});})()" } ] },
+    { "name": "A08-hold-d-lateral", "keys": ["KeyD+800"], "settleMs": 400,
+      "exprs": [
+        { "name": "pos-g-lateral", "expr": "(()=>{const c=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+c.x.toFixed(2),y:+c.y.toFixed(2),z:+c.z.toFixed(2)});})()" } ],
+      "shot": ".art-shots/manualwalk/A08-lateral.png" },
+    { "name": "A09-idle-stop", "settleMs": 1500,
+      "exprs": [
+        { "name": "pos-h-stopped", "expr": "(()=>{const c=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+c.x.toFixed(2),y:+c.y.toFixed(2),z:+c.z.toFixed(2)});})()" } ] },
+
+    { "name": "B01-clear-storage", "navigate": "http://localhost:4174/?p=clear", "settleMs": 2000,
+      "pre": ["localStorage.clear(); 'cleared'"] },
+    { "name": "B02-real-reload", "navigate": "http://localhost:4174/?p=2", "settleMs": 3000,
+      "exprs": [
+        { "name": "fresh-check", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d?d.cast:null,revealTitle:document.body.innerText.includes('夜色已經決定了。')});})()" } ],
+      "shot": ".art-shots/manualwalk/B02-fresh.png" },
+    { "name": "B03-confirm-reveal", "keys": ["Enter"], "settleMs": 3500,
+      "exprs": [
+        { "name": "cast-set", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast});})()" } ] },
+    { "name": "B04-dismiss-onboard", "keys": ["Enter"], "settleMs": 1500,
+      "exprs": [
+        { "name": "pos-i-nonzero", "expr": "(()=>{const c=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+c.x.toFixed(2),y:+c.y.toFixed(2),z:+c.z.toFixed(2)});})()" } ] },
+    { "name": "B05-nudge-window", "settleMs": 9500,
+      "exprs": [
+        { "name": "nudge-toast", "expr": "(()=>{const el=document.querySelector('.elma-intro');return JSON.stringify({visible:!!el&&el.classList.contains('is-visible'),text:el?el.textContent:null,isMoveHint:!!el&&el.textContent==='按住　W　前行'&&el.classList.contains('is-visible')});})()" },
+        { "name": "pos-j-still", "expr": "(()=>{const c=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+c.x.toFixed(2),z:+c.z.toFixed(2)});})()" } ],
+      "shot": ".art-shots/manualwalk/B05-nudge.png" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "stages": [
+    { "name": "inject-lake", "navigate": "http://localhost:4174/?p=visL", "settleMs": 1500,
+      "exprs": [
+        { "name": "inj", "expr": "(()=>{const s={v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:3,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true};localStorage.setItem('letters-to-elma/save/v2',JSON.stringify(s));setTimeout(()=>location.reload(),30);return 'ok';})()" } ] },
+    { "name": "load-lake", "navigate": "http://localhost:4174/?p=visL2", "settleMs": 7000,
+      "exprs": [
+        { "name": "st", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cursor:d.cursor,cast:d.cast});})()" } ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Dependencies / build output
+node_modules/
+dist/
+
+# Local working artifacts (screenshots, session tooling, caches)
+.art-shots/
+.npm-cache/
+.tmp-src/
+.agent-teams/
+.dsh-vision-toolkit/
+design/
+/mw-*
+*.log
+
+# OS / editor noise
+Thumbs.db
+.DS_Store

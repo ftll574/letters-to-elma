@@ -1,0 +1,9 @@
+{
+  "stages": [
+    { "name": "diag-boot", "navigate": "http://localhost:4174/?p=diag2", "settleMs": 5500,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{return JSON.stringify({ready:document.readyState,canvases:document.querySelectorAll('canvas').length,dbg:typeof window.__ELMA_DEBUG__,errs:(window.__bootErrs||[]).slice(0,5)});})()" }
+      ]
+    }
+  ]
+}

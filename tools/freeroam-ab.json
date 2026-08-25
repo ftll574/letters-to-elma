@@ -1,0 +1,15 @@
+{
+  "stages": [
+    { "name": "b1-boot", "navigate": "http://localhost:4174/?p=fr2", "settleMs": 1600 },
+    { "name": "b2-confirm", "keys": ["Enter"], "settleMs": 2600 },
+    { "name": "b3-dismiss", "keys": ["Enter"], "settleMs": 900 },
+    { "name": "b4-probe0", "exprs": [ { "name": "p0", "expr": "(()=>{const p=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ] },
+    { "name": "b5-hold-d", "keys": ["KeyD+700"], "settleMs": 350,
+      "exprs": [ { "name": "pD", "expr": "(()=>{const p=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ] },
+    { "name": "b6-settle", "settleMs": 900 },
+    { "name": "b7-hold-a", "keys": ["KeyA+700"], "settleMs": 350,
+      "exprs": [ { "name": "pA", "expr": "(()=>{const p=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ] },
+    { "name": "b8-w-ref", "keys": ["KeyW+1500"], "settleMs": 350,
+      "exprs": [ { "name": "pW", "expr": "(()=>{const p=window.__ELMA_DEBUG__.camera.position;return JSON.stringify({x:+p.x.toFixed(2),z:+p.z.toFixed(2)})})()" } ] }
+  ]
+}

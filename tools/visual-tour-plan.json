@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "status": "TOUR",
+    "purpose": "Captain visual tour: one screenshot per amy-route chapter via save injection + real reload (?p=N cache-busters). For honest scoring vs messenger.abeto.co.",
+    "artifact": "dist/assets/index-DHk_cK3E.js",
+    "lane": "chrome :9801 profile %TEMP%\\elma-mw",
+    "provenance": ".art-shots/tour/raw-tour.json"
+  },
+  "stages": [
+    { "name": "t0-prep", "navigate": "http://localhost:4174/?p=t0", "settleMs": 2000,
+      "pre": ["localStorage.setItem('letters-to-elma/save/v2', JSON.stringify({v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:0,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true})); 'injected ch0'"] },
+    { "name": "t0-rainfield", "navigate": "http://localhost:4174/?p=c0", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch0-rainfield.png" },
+    { "name": "t1-prep", "navigate": "http://localhost:4174/?p=t1", "settleMs": 2000,
+      "pre": ["localStorage.setItem('letters-to-elma/save/v2', JSON.stringify({v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:1,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true})); 'injected ch1'"] },
+    { "name": "t1-meadow", "navigate": "http://localhost:4174/?p=c1", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch1-meadow.png" },
+    { "name": "t2-prep", "navigate": "http://localhost:4174/?p=t2", "settleMs": 2000,
+      "pre": ["localStorage.setItem('letters-to-elma/save/v2', JSON.stringify({v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:2,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true})); 'injected ch2'"] },
+    { "name": "t2-auroraforest", "navigate": "http://localhost:4174/?p=c2", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch2-auroraforest.png" },
+    { "name": "t3-prep", "navigate": "http://localhost:4174/?p=t3", "settleMs": 2000,
+      "pre": ["localStorage.setItem('letters-to-elma/save/v2', JSON.stringify({v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:3,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true})); 'injected ch3'"] },
+    { "name": "t3-lake", "navigate": "http://localhost:4174/?p=c3", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch3-lake.png" },
+    { "name": "t4-prep", "navigate": "http://localhost:4174/?p=t4", "settleMs": 2000,
+      "pre": ["localStorage.setItem('letters-to-elma/save/v2', JSON.stringify({v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:4,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true})); 'injected ch4'"] },
+    { "name": "t4-harbor", "navigate": "http://localhost:4174/?p=c4", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch4-harbor.png" },
+    { "name": "t5-prep", "navigate": "http://localhost:4174/?p=t5x", "settleMs": 2000,
+      "pre": ["localStorage.setItem('letters-to-elma/save/v2', JSON.stringify({v:2,cast:'amy',order:['rainfield','meadow','auroraforest','lake','harbor','snowfield'],cursor:5,shards:[],photoThumbs:[],muted:true,seenCasts:['amy'],onboarded:true})); 'injected ch5'"] },
+    { "name": "t5-snowfield", "navigate": "http://localhost:4174/?p=c5", "settleMs": 6000,
+      "exprs": [
+        { "name": "state", "expr": "(()=>{const d=window.__ELMA_DEBUG__;return JSON.stringify({cast:d.cast,cursor:d.cursor});})()" }
+      ],
+      "shot": ".art-shots/tour/ch5-snowfield.png" }
+  ]
+}
